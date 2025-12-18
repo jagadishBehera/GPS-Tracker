@@ -1,7 +1,7 @@
-import { View, Text, Image, StyleSheet } from 'react-native';
-import MapView, { Marker } from 'react-native-maps';
-import { useEffect, useState } from 'react';
-import * as FileSystem from 'expo-file-system';
+import { View, Text, Image, StyleSheet } from "react-native";
+import MapView, { Marker } from "react-native-maps";
+import { useEffect, useState } from "react";
+import * as FileSystem from "expo-file-system";
 
 export default function MapScreen({ onBack }) {
   const [data, setData] = useState([]);
@@ -12,7 +12,7 @@ export default function MapScreen({ onBack }) {
   }, []);
 
   const load = async () => {
-    const path = FileSystem.documentDirectory + 'photos/data.json';
+    const path = FileSystem.documentDirectory + "photos/data.json";
     const file = await FileSystem.getInfoAsync(path);
     if (file.exists) {
       setData(JSON.parse(await FileSystem.readAsStringAsync(path)));
@@ -30,7 +30,7 @@ export default function MapScreen({ onBack }) {
           longitudeDelta: 0.05,
         }}
       >
-        {data.map(item => (
+        {data.map((item) => (
           <Marker
             key={item.id}
             coordinate={{
@@ -53,28 +53,30 @@ export default function MapScreen({ onBack }) {
         </View>
       )}
 
-      <Text style={styles.back} onPress={onBack}>⬅ Back</Text>
+      <Text style={styles.back} onPress={onBack}>
+        ⬅ Back
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   back: {
-    position: 'absolute',
+    position: "absolute",
     top: 50,
     left: 20,
-    backgroundColor: '#000',
-    color: '#fff',
+    backgroundColor: "#000",
+    color: "#fff",
     padding: 8,
     borderRadius: 20,
   },
   card: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 20,
     left: 10,
     right: 10,
-    flexDirection: 'row',
-    backgroundColor: '#fff',
+    flexDirection: "row",
+    backgroundColor: "#fff",
     padding: 12,
     borderRadius: 16,
     elevation: 10,
@@ -84,5 +86,5 @@ const styles = StyleSheet.create({
     height: 90,
     borderRadius: 12,
   },
-  title: { fontWeight: 'bold' },
+  title: { fontWeight: "bold" },
 });
